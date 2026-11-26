@@ -189,7 +189,8 @@ export default function Home() {
             rel="noopener noreferrer"
             aria-label="Открыть Telegram в новой вкладке"
           >
-            Телеграм
+            <span className="social-button__wave" aria-hidden="true" />
+            <span className="social-button__label">Телеграм</span>
           </a>
           <a
             className="social-button social-button--vk"
@@ -198,7 +199,8 @@ export default function Home() {
             rel="noopener noreferrer"
             aria-label="Открыть VK в новой вкладке"
           >
-            VK
+            <span className="social-button__wave" aria-hidden="true" />
+            <span className="social-button__label">VK</span>
           </a>
         </div>
         <a className="text-link" href="#top">

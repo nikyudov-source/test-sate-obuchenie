@@ -484,3 +484,83 @@ body {
     opacity: 0.35;
   }
 }
+
+.social-button {
+  overflow: visible;
+}
+
+.social-button::before {
+  inset: -9px;
+  box-shadow: 0 0 34px 12px rgba(18, 59, 58, 0.42);
+  animation-duration: 2.4s;
+}
+
+.social-button:hover::before {
+  opacity: 0.82;
+}
+
+.social-button--telegram::before {
+  box-shadow: 0 0 36px 12px rgba(18, 59, 58, 0.46);
+}
+
+.social-button--vk::before {
+  box-shadow: 0 0 36px 12px rgba(29, 90, 87, 0.42);
+}
+
+.social-button__wave {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.social-button__wave::before {
+  content: "";
+  position: absolute;
+  top: -35%;
+  bottom: -35%;
+  left: -72%;
+  width: 46%;
+  background: linear-gradient(90deg, transparent, rgba(216, 243, 240, 0.36), transparent);
+  transform: translateX(-130%) skewX(-18deg);
+  animation: socialWave 3.4s ease-in-out infinite;
+}
+
+.social-button--vk .social-button__wave::before {
+  animation-delay: 1.15s;
+}
+
+.social-button__label {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes socialWave {
+  0% {
+    transform: translateX(-130%) skewX(-18deg);
+    opacity: 0;
+  }
+
+  18% {
+    opacity: 0.9;
+  }
+
+  55% {
+    transform: translateX(330%) skewX(-18deg);
+    opacity: 0.9;
+  }
+
+  100% {
+    transform: translateX(430%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .social-button__wave::before {
+    animation: none;
+    opacity: 0;
+  }
+}
